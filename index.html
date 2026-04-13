@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuenta atrás Crucero 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      transition: background 1s ease;
+      color: #033;
+    }
+
+    .app {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h1 { font-size: 2rem; }
+
+    #countdown { font-size: 3rem; margin: 15px 0; font-weight: bold; }
+    .subtitle { font-size: 1rem; margin-bottom: 10px; }
+    #message { font-size: 1rem; margin-bottom: 10px; }
+    #joke { font-size: 0.95rem; margin-bottom: 20px; font-style: italic; }
+
+    .timeline {
+      position: relative;
+      width: 100%;
+      height: 140px;
+      margin: 20px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .waves {
+      position: absolute;
+      width: 200%;
+      height: 100%;
+      background: repeating-radial-gradient(circle at 50% 120%, #ffffff55 0px, #ffffff55 10px, transparent 10px, transparent 20px);
+      animation: waveMove 10s linear infinite;
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .line {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      height: 6px;
+      background: white;
+      transform: translateY(-50%);
+      border-radius: 10px;
+    }
+
+    .group {
+      position: absolute;
+      top: 30%;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: left 1s linear;
+    }
+
+    .ship {
+      position: absolute;
+      top: 70%;
+      font-size: 2.2rem;
+      transition: left 1s linear;
+    }
+
+    .card {
+      margin-top: 20px;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      text-align: left;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="app">
+
+<h1>🌴 Crucero 2027 🚢</h1>
+<div id="countdown"></div>
+<div class="subtitle">modo viaje activado ✨</div>
+<div id="message"></div>
+<div id="joke"></div>
+
+<div class="timeline">
+  <div class="waves"></div>
+  <div class="line"></div>
+  <div class="group" id="group">Nosotros 😎</div>
+  <div class="ship" id="ship">🚢</div>
+</div>
+
+<div class="card">
+  <h3>✨ Pendientes</h3>
+  <div><input type="checkbox" onclick="toggleTask(this)"> Contratar seguros</div>
+  <div><input type="checkbox" onclick="toggleTask(this)"> Pagar antes del 16/01/2027</div>
+</div>
+
+<div class="card">
+  <h3>🚢 Barco</h3>
+  <a href="https://www.solocruceros.com/msc-cruceros/msc-sinfonia" target="_blank">MSC Sinfonia</a>
+</div>
+
+<div class="card">
+  <h3>🗺️ Itinerario</h3>
+  <p>Valencia → Barcelona → Marsella → Génova → Livorno → Roma → Navegación → Valencia</p>
+</div>
+
+</div>
+
+<script>
+const targetDate = new Date("2027-03-27T00:00:00");
+const startDate = new Date();
+const totalTime = targetDate - startDate;
+
+const friends = ["Miguel","Patri","Ainhoa","María","Felipe","Callum"];
+
+const jokes = [
+  "Miguel dice que va a descansar en el crucero… mentira 😂",
+  "Patri ya tiene 12 outfits planeados 🍹",
+  "Ainhoa va a perder el móvil el día 2 📱",
+  "María va a querer bajarse en todos los puertos 🌍",
+  "Felipe diciendo 'tranquilos' mientras lía algo 🚀",
+  "Callum intentando hablar español en el buffet 😂"
+];
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = targetDate - now;
+  const days = Math.ceil(diff / (1000*60*60*24));
+
+  document.getElementById("countdown").innerHTML = `⏳ ${days} días`;
+
+  updateMessage(days);
+  updateTimeline();
+  updateBackground();
+  updateJoke();
+}
+
+function updateMessage(days){
+  let msg = days>100 ? "🌊 Se viene algo grande" : days>20 ? "🔥 Esto ya está cerca" : "🚀 INMINENTE";
+  document.getElementById("message").innerText = msg;
+}
+
+function updateTimeline(){
+  const now = new Date();
+  let progress = (now - startDate)/totalTime;
+  progress = Math.max(0, Math.min(1, progress));
+
+  document.getElementById("group").style.left = (progress*45)+"%";
+  document.getElementById("ship").style.left = (90-progress*45)+"%";
+}
+
+function updateBackground(){
+  const hour = new Date().getHours();
+  if(hour>7 && hour<20){
+    document.body.style.background = "linear-gradient(to bottom,#a1ffce,#faffd1)";
+  } else {
+    document.body.style.background = "linear-gradient(to bottom,#0f2027,#203a43,#2c5364)";
+  }
+}
+
+function updateJoke(){
+  const dayIndex = Math.floor((new Date()-startDate)/(1000*60*60*24));
+  const joke = jokes[dayIndex % jokes.length];
+  document.getElementById("joke").innerText = "😂 " + joke;
+}
+
+function toggleTask(el){ el.parentElement.classList.toggle("done"); }
+
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
